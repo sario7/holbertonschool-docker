@@ -1,0 +1,5 @@
+step,instruction,cache_status,notes
+1,FROM alpine,CACHE_REUSED,Reused cached base image layer
+2,COPY message.txt /message.txt,CACHE_REUSED,Context unchanged
+3,RUN apk add --no-cache curl wget,CACHE_INVALIDATED,Modified package list
+4,CMD ["cat", "/message.txt"],CASCADE_REBUILD,Rebuilt after earlier layer change
